@@ -25,7 +25,7 @@ concurrency:
 jobs:
   deploy:
     environment:
-      name: github-pages
+      name: github-pages 
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
@@ -35,6 +35,9 @@ jobs:
 
     # Install dependencies
     - uses: actions/configure-pages@v5
+    - uses: actions/setup-node@v4
+      with:
+          node-version: 24.x
     - uses: typst-community/setup-typst@v4
     - name: Set up Python 3.14
       uses: actions/setup-python@v6
