@@ -1,0 +1,54 @@
+version: 1
+project:
+  title: Gas Dynamics Notes
+  description: Online textbook for gas dynamics course
+  authors:
+    - name: Kyle Niemeyer
+      email: kyle.niemeyer@oregonstate.edu
+  copyright: '2026'
+  github: kyleniemeyer/gas-dynamics-notes
+  jupyter: true
+  bibliography:
+    - references.bib
+  settings:
+    output_matplotlib_strings: remove
+    output_stderr: remove-warn
+  numbering:
+    equation:
+      continue: true
+    figure:
+      continue: true
+  #  title: true
+  exports:
+    - format: pdf
+      template: plain_latex_book
+      output: exports/book.pdf
+  toc:
+    - file: intro.md
+    - file: intro/review-thermo.ipynb
+    - file: intro/control-volume-analysis.ipynb
+    - file: intro/stagnation.ipynb
+    - file: compressible-flows/intro-compressible-flow.ipynb
+    - file: compressible-flows/isentropic.ipynb
+    - file: compressible-flows/nozzles-part1.ipynb
+    - file: compressible-flows/normal-shocks.ipynb
+    - file: compressible-flows/oblique-shocks.ipynb
+    - file: compressible-flows/prandtl-meyer.ipynb
+    - file: compressible-flows/friction.ipynb
+    - file: compressible-flows/heat-transfer.ipynb
+    - file: compressible-flows/multiple-effects.ipynb
+    - file: compressible-flows/method-characteristics.ipynb
+
+site:
+  title: Gas Dynamics Notes
+  template: book-theme
+  actions:
+    - title: Support me
+      url: https://buymeacoffee.com/kyleniemeyer
+    - title: Suggestion box
+      url: https://github.com/kyleniemeyer/gas-dynamics-notes/issues/new/choose
+  options:
+    logo: images/logo/logo.jpg
+    favicon: images/logo/favicon.ico
+    folders: true
+    

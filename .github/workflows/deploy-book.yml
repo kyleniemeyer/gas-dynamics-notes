@@ -5,45 +5,65 @@ on:
   push:
     branches:
     - main
+env:
+  # `BASE_URL` determines the website is served from, including CSS & JS assets
+  # You may need to change this to `BASE_URL: ''`
+  BASE_URL: /${{ github.event.repository.name }}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
 
 # This job installs dependencies, build the book, and pushes it to `gh-pages`
 jobs:
-  deploy-book:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v5
+      with:
+        fetch-depth: 0
 
     # Install dependencies
-    - name: Set up Python 3.8
-      uses: actions/setup-python@v2
+    - uses: actions/configure-pages@v5
+    - uses: typst-community/setup-typst@v4
+    - name: Set up Python 3.14
+      uses: actions/setup-python@v6
       with:
-        python-version: 3.8
+        python-version: '3.14' 
+        cache: 'pip' # caching pip dependencies
 
-    - name: Upgrade pip
+    - name: Install Python dependencies
       run: |
-        # install pip=>20.1 to use "pip cache dir"
-        python3 -m pip install --use-feature=2020-resolver --upgrade pip setuptools wheel
-    - name: Get pip cache dir
-      id: pip-cache
-      run: echo "::set-output name=dir::$(pip cache dir)"
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
 
-    - name: Cache dependencies
-      uses: actions/cache@v2
+    - name: cache executed notebooks
+      uses: actions/cache@v5
       with:
-        path: ${{ steps.pip-cache.outputs.dir }}
-        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
-        restore-keys: |
-          ${{ runner.os }}-pip-
-    - name: Install dependencies
-      run: |
-        python3 -m pip install --use-feature=2020-resolver -r requirements.txt
+        path: _build/.jupyter_cache
+        key: jupyter-book-cache-${{ hashFiles('requirements.txt') }}
+
     # Build the book
     - name: Build the book
       run: |
-        jupyter-book build book
-    # Push the book's HTML to github-pages
-    - name: GitHub Pages action
-      uses: peaceiris/actions-gh-pages@v3.6.4
+        jupyter book build --execute --html
+
+    # Upload the book's HTML as an artifact
+    - name: Upload output HTML as artifact
+      uses: actions/upload-pages-artifact@v3
       with:
-        github_token: ${{ secrets.GITHUB_TOKEN }}
-        publish_dir: book/_build/html
+        path: "./_build/html"
+
+    - name: Deploy to GitHub Pages
+      id: deployment
+      uses: actions/deploy-pages@v4

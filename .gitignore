@@ -136,3 +136,6 @@ cython_debug/
 
 # Jupyter Book build directory
 _build/
+
+# MyST build outputs
+_build

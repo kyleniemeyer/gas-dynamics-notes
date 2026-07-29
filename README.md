@@ -9,7 +9,7 @@ This course studies idealized compressible flows, including in nozzles and diffu
 
 ## License
 
-Copyright © 2021 Kyle E. Niemeyer.
+Copyright © 2026 Kyle E. Niemeyer.
 
 These materials are licensed under the
 [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)
@@ -21,4 +21,4 @@ license, and indicate if changes were made.
 Suggested attribution:
 
 > Kyle E. Niemeyer, "Gas Dynamics Notes",
-> <https://github.com/kyleniemeyer/gas-dynamics-notes>. 2021.
+> <https://github.com/kyleniemeyer/gas-dynamics-notes>. 2026.
